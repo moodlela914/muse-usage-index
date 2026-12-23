@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Muse 用法分類索引｜食衣住行育樂</title>
+<meta name="description" content="39 個 Muse 社群實例，依食、衣、住、行、育、樂、工作、理財、新手資安九大分類整理，點卡片直達原貼文。">
+<style>
+  :root{
+    --ink:#3d3145; --muted:#7a6f84; --paper:#fffafc;
+    --pink:#ffd6e8; --pink-d:#e56aa0;
+    --mint:#c9f2dd; --mint-d:#2f9e6e;
+    --lemon:#fff0b8; --lemon-d:#c99a12;
+    --sky:#c7e7ff; --sky-d:#2f7fc4;
+    --lav:#e3d7ff; --lav-d:#7a5fd0;
+    --peach:#ffdcc4; --peach-d:#d97a35;
+    --rose:#ffc9c9; --rose-d:#d14d4d;
+    --aqua:#bdeef2; --aqua-d:#1e8a94;
+    --lilac:#f3d0f5; --lilac-d:#a44fb0;
+    --shadow:0 6px 18px rgba(120,80,130,.12);
+    --radius:20px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+    color:var(--ink); line-height:1.55;
+    background:
+      radial-gradient(560px 320px at 8% -60px, #ffe3f0 0, transparent 65%),
+      radial-gradient(560px 320px at 95% 0, #d8f5e6 0, transparent 65%),
+      radial-gradient(640px 360px at 50% 108%, #e7defc 0, transparent 65%),
+      var(--paper);
+    min-height:100vh;
+  }
+  a{color:inherit}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 18px 56px}
+
+  /* ---------- header (compact) ---------- */
+  header{padding:34px 0 14px;text-align:center}
+  .badge{display:inline-block;background:#fff;border:2px solid var(--pink);color:var(--pink-d);
+    font-weight:700;font-size:.82rem;letter-spacing:.12em;padding:3px 14px;border-radius:999px}
+  h1{font-size:clamp(1.7rem,4.6vw,2.6rem);font-weight:900;letter-spacing:.02em;margin:12px 0 6px}
+  h1 .hl{background:linear-gradient(transparent 58%,var(--pink) 58%);padding:0 .1em}
+  .sub{color:var(--muted);font-size:1rem}
+  .sub b{color:var(--ink)}
+  .source{margin-top:10px;font-size:.86rem;color:var(--muted)}
+  .source a{color:var(--sky-d);font-weight:700;text-decoration:none;border-bottom:2px dotted var(--sky)}
+  .source a:hover{border-bottom-style:solid}
+
+  /* ---------- sticky compact index ---------- */
+  .indexbar{
+    position:sticky;top:10px;z-index:50;margin:18px 0 22px;
+    background:rgba(255,255,255,.86);backdrop-filter:blur(10px);
+    border:2px solid #f6e3ef;border-radius:18px;box-shadow:var(--shadow);
+    padding:8px 10px;display:flex;align-items:center;gap:8px;
+  }
+  .chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1;padding:2px}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{
+    flex:0 0 auto;cursor:pointer;border:2px solid transparent;background:#f7f2fa;color:var(--ink);
+    font:inherit;font-size:.92rem;font-weight:700;padding:5px 13px;border-radius:999px;
+    transition:transform .15s,background .15s,border-color .15s;white-space:nowrap;
+  }
+  .chip small{font-weight:600;opacity:.65;margin-left:3px}
+  .chip:hover{transform:translateY(-1px)}
+  .chip:focus-visible,.search:focus-visible,.card a:focus-visible{outline:3px solid var(--lav-d);outline-offset:2px}
+  .chip.active{background:var(--ink);color:#fff}
+  .chip[data-cat="food"].active{background:var(--pink-d)} .chip[data-cat="cloth"].active{background:var(--lav-d)}
+  .chip[data-cat="home"].active{background:var(--mint-d)} .chip[data-cat="go"].active{background:var(--sky-d)}
+  .chip[data-cat="edu"].active{background:var(--lemon-d)} .chip[data-cat="fun"].active{background:var(--peach-d)}
+  .chip[data-cat="work"].active{background:var(--aqua-d)} .chip[data-cat="money"].active{background:var(--rose-d)}
+  .chip[data-cat="safe"].active{background:var(--lilac-d)}
+  .search{
+    flex:0 1 180px;min-width:104px;font:inherit;font-size:.92rem;color:var(--ink);
+    border:2px solid #f0e2f2;border-radius:999px;padding:6px 14px;background:#fff;
+  }
+  .search::placeholder{color:#b3a6bd}
+  .toggle{
+    flex:0 0 auto;cursor:pointer;font:inherit;font-size:.85rem;font-weight:700;
+    border:2px solid #f0e2f2;background:#fff;color:var(--muted);
+    border-radius:999px;padding:5px 12px;
+  }
+  .indexbar.collapsed .chips,.indexbar.collapsed .search{display:none}
+  .indexbar.collapsed{width:max-content;margin-left:auto}
+  .count{font-size:.88rem;color:var(--muted);margin:0 2px 14px}
+  .count b{color:var(--pink-d)}
+
+  /* ---------- cards ---------- */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(248px,1fr));gap:16px}
+  .card{
+    --bg:#f7f2fa;--deep:var(--ink);
+    background:#fff;border:2px solid var(--bg);border-radius:var(--radius);
+    padding:18px 18px 16px;display:flex;flex-direction:column;gap:8px;
+    box-shadow:0 3px 10px rgba(120,80,130,.07);
+    transition:transform .18s,box-shadow .18s,border-color .18s;
+  }
+  .card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:var(--deep)}
+  .card .top{display:flex;align-items:center;gap:10px}
+  .icon{
+    width:44px;height:44px;flex:0 0 auto;display:grid;place-items:center;font-size:1.35rem;
+    background:var(--bg);border-radius:50% 50% 50% 14px;
+  }
+  .cat{font-size:.78rem;font-weight:800;letter-spacing:.1em;color:var(--deep)}
+  .card h2{font-size:1.12rem;font-weight:800;line-height:1.35}
+  .card p{font-size:.93rem;color:var(--muted);flex:1}
+  .card a{
+    align-self:flex-start;text-decoration:none;font-weight:800;font-size:.9rem;color:var(--deep);
+    background:var(--bg);padding:6px 14px;border-radius:999px;transition:filter .15s;
+  }
+  .card a:hover{filter:brightness(.96) saturate(1.3)}
+  .card[data-cat="food"]{--bg:var(--pink);--deep:var(--pink-d)}
+  .card[data-cat="cloth"]{--bg:var(--lav);--deep:var(--lav-d)}
+  .card[data-cat="home"]{--bg:var(--mint);--deep:var(--mint-d)}
+  .card[data-cat="go"]{--bg:var(--sky);--deep:var(--sky-d)}
+  .card[data-cat="edu"]{--bg:var(--lemon);--deep:var(--lemon-d)}
+  .card[data-cat="fun"]{--bg:var(--peach);--deep:var(--peach-d)}
+  .card[data-cat="work"]{--bg:var(--aqua);--deep:var(--aqua-d)}
+  .card[data-cat="money"]{--bg:var(--rose);--deep:var(--rose-d)}
+  .card[data-cat="safe"]{--bg:var(--lilac);--deep:var(--lilac-d)}
+  .empty{display:none;text-align:center;color:var(--muted);padding:48px 0;font-size:1rem}
+  .empty button{font:inherit;font-weight:800;cursor:pointer;border:none;background:var(--pink);
+    color:var(--pink-d);border-radius:999px;padding:6px 18px;margin-top:12px}
+
+  footer{margin-top:40px;text-align:center;color:var(--muted);font-size:.86rem;line-height:1.8}
+  footer a{color:var(--sky-d);font-weight:700;text-decoration:none}
+  .totop{
+    position:fixed;right:16px;bottom:16px;z-index:50;width:46px;height:46px;border:none;cursor:pointer;
+    border-radius:50%;background:var(--pink);color:var(--pink-d);font-size:1.15rem;font-weight:900;
+    box-shadow:var(--shadow);display:none;
+  }
+  @media (max-width:640px){
+    header{padding-top:24px}
+    .indexbar{top:6px;flex-wrap:wrap}
+    .search{flex:1 1 100%;order:3}
+    .grid{grid-template-columns:1fr 1fr;gap:11px}
+    .card{padding:14px}
+    .card h2{font-size:1rem}
+    .icon{width:38px;height:38px;font-size:1.15rem}
+  }
+  @media (max-width:400px){ .grid{grid-template-columns:1fr} }
+  @media (prefers-reduced-motion:reduce){ *{transition:none!important} html{scroll-behavior:auto} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="badge">MUSE 社群實例</span>
+    <h1>Muse 用法<span class="hl">分類索引</span></h1>
+    <p class="sub"><b>39 個實例</b>・9 大分類，從食衣住行到工作理財，點卡片直達原貼文</p>
+    <p class="source">整理自 <a id="source-link" href="https://www.facebook.com/groups/muse.ai.taiwan/permalink/2079390462756269/" target="_blank" rel="noopener">陳杰揚於 Muse 台灣社群的索引貼文</a>（2026/12/13）</p>
+  </header>
+
+  <nav class="indexbar" id="indexbar" aria-label="分類索引">
+    <div class="chips" id="chips"></div>
+    <input class="search" id="search" type="search" placeholder="搜尋關鍵字…" aria-label="搜尋實例">
+    <button class="toggle" id="toggle" aria-expanded="true" title="收合／展開索引">收合</button>
+  </nav>
+
+  <p class="count" id="count" role="status"></p>
+  <main class="grid" id="grid"></main>
+  <div class="empty" id="empty">找不到符合的實例，換個關鍵字試試。<br><button id="reset">顯示全部</button></div>
+
+  <footer>
+    卡片連結皆指向 Facebook 社群原貼文，部分內容可能需登入或加入社群才能閱讀。<br>
+    整理：紅焰教學・歡迎推薦新用法，一起把索引補得更完整。
+  </footer>
+</div>
+<button class="totop" id="totop" aria-label="回到頂部">↑</button>
+
+<script>
+const CATS = [
+  {id:"all",   name:"全部",       icon:"🍬"},
+  {id:"food",  name:"食",         icon:"🍜"},
+  {id:"cloth", name:"衣",         icon:"👕"},
+  {id:"home",  name:"住",         icon:"🏠"},
+  {id:"go",    name:"行",         icon:"🚆"},
+  {id:"edu",   name:"育",         icon:"📚"},
+  {id:"fun",   name:"樂",         icon:"🎮"},
+  {id:"work",  name:"工作／生意", icon:"💼"},
+  {id:"money", name:"理財",       icon:"💰"},
+  {id:"safe",  name:"新手／資安", icon:"🔰"},
+];
+const BASE = "https://www.facebook.com/groups/muse.ai.taiwan/posts/";
+const ITEMS = [
+  // 食
+  ["food","一日五餐抽籤","用抽籤安排一天五餐，減少選擇困難。","2089248555103793"],
+  ["food","收藏餐廳食譜清單","把收藏的餐廳與食譜整理成可查詢清單。","2088141951881120"],
+  ["food","海鮮送貨單拍照對帳","拍照讀取送貨單，協助核對品項與金額。","2079335926095056"],
+  ["food","餐車點餐系統省幾萬","為餐車打造點餐系統，省下外購成本。","2083726362322679"],
+  // 衣
+  ["cloth","蝦皮連接器實測","實測連接購物平台的實際效果。","2085786935449955"],
+  ["cloth","衣物拍照建管理表","拍照盤點衣物，建立管理清單。","2087196421975673"],
+  // 住
+  ["home","打鼾監測看門診","監測打鼾狀況，作為就醫參考。","2089257328436249"],
+  ["home","自架私人相簿","自行架設只屬於自己的相簿空間。","2089149438447038"],
+  ["home","拍照辨識植物毒性","拍照辨識植物，留意毒性風險。","2087824195246229"],
+  ["home","喝水血壓吃藥提醒","整合喝水、血壓與用藥提醒。","2080696339292348"],
+  ["home","家電全整合語音控制","整合家中家電，以語音統一控制。","2082707082424607"],
+  // 行
+  ["go","排程半夜訂車票","排程在半夜自動處理訂票。","2079458376082811"],
+  ["go","汽車保養抓重複換件","比對保養紀錄，找出重複更換的零件。","2084761395552509"],
+  // 育
+  ["edu","國字注音出卷","產生國字與注音練習卷。","2088789065149742"],
+  ["edu","六國爭霸答題攻城","把答題做成攻城遊戲。","2087223338639648"],
+  ["edu","每日 5 分鐘時事學堂","每天五分鐘掌握時事學習。","2088232888538693"],
+  ["edu","日文 N5 複習程式","用程式複習日文 N5。","2079861466042502"],
+  ["edu","巡檢封鎖小孩頻道","巡檢並封鎖不適合孩子的頻道。","2083689702326345"],
+  // 樂
+  ["fun","LINE 貼圖打包上架","打包貼圖並完成上架流程。","2088897665138882"],
+  ["fun","AI 影像節點工作台","以節點方式串接 AI 影像工作流。","2088179491877366"],
+  ["fun","會自己玩的 2048","讓 AI 自己遊玩 2048。","2077008296327819"],
+  ["fun","連平板自動刷遊戲日常","連接平板自動處理遊戲日常任務。","2083453459016636"],
+  // 工作／生意
+  ["work","清八千信撈發票","從大量信件中找出發票。","2087824461912869"],
+  ["work","LINE 官方自動客服","建立 LINE 官方帳號自動客服。","2081818875846761"],
+  ["work","VM 裝 Codex 派工","在虛擬機安裝 Codex 並派工。","2080222452673070"],
+  ["work","Tailscale 存回家 NAS","透過 Tailscale 安全存取家中 NAS。","2079609639401018"],
+  ["work","賣貨便試算表批次上架","用試算表批次上架賣貨便商品。","2082740285754620"],
+  ["work","ISO9001 稽核追蹤表","追蹤 ISO 9001 稽核事項。","2084568365571812"],
+  ["work","學校行政追蹤儀表板","彙整學校行政事項的儀表板。","2086836792011636"],
+  // 理財
+  ["money","連銀行抓取消還扣款","連接銀行資料，找出取消後仍扣款。","2089275528434429"],
+  ["money","446 張發票消費分析","分析 446 張發票的消費樣貌。","2077039796324669"],
+  ["money","信用卡回饋比一比","比較信用卡回饋方案。","2079115572783758"],
+  ["money","自動股票交易試單","試行自動股票交易流程，留意風險。","2085615958800386"],
+  ["money","盯降價補貨不下單","監看降價與補貨，但不自動下單。","2086265218735460"],
+  // 新手／資安
+  ["safe","Muse 網路協同","讓不同 Muse 協同工作。","2088683578493624"],
+  ["safe","12 條資安守則","新手必讀的 12 條資安守則。","2078016772893638"],
+  ["safe","Gmail 只轉寄指定信","只轉寄符合條件的 Gmail。","2081916772503638"],
+  ["safe","AI 說做完了先要證據","驗證 AI 的完成宣稱，先看證據。","2083918072303508"],
+  ["safe","記憶盤點救變笨","盤點記憶，改善助理表現。","2084614555567193"],
+];
+const catName = id => CATS.find(c => c.id === id);
+const chipsEl = document.getElementById("chips");
+const gridEl  = document.getElementById("grid");
+const countEl = document.getElementById("count");
+const emptyEl = document.getElementById("empty");
+const searchEl= document.getElementById("search");
+let activeCat = "all";
+
+CATS.forEach(c => {
+  const n = c.id === "all" ? ITEMS.length : ITEMS.filter(i => i[0] === c.id).length;
+  const b = document.createElement("button");
+  b.className = "chip" + (c.id === "all" ? " active" : "");
+  b.dataset.cat = c.id;
+  b.innerHTML = c.icon + " " + c.name + "<small>" + n + "</small>";
+  b.addEventListener("click", () => { activeCat = c.id; render(); });
+  chipsEl.appendChild(b);
+});
+
+function render(){
+  document.querySelectorAll(".chip").forEach(ch =>
+    ch.classList.toggle("active", ch.dataset.cat === activeCat));
+  const q = searchEl.value.trim().toLowerCase();
+  const list = ITEMS.filter(([cat,title,desc]) =>
+    (activeCat === "all" || cat === activeCat) &&
+    (!q || (title + desc + catName(cat).name).toLowerCase().includes(q)));
+  gridEl.innerHTML = list.map(([cat,title,desc,id]) => {
+    const c = catName(cat);
+    return '<article class="card" data-cat="' + cat + '">' +
+      '<div class="top"><span class="icon">' + c.icon + '</span>' +
+      '<span class="cat">' + c.name + '</span></div>' +
+      '<h2>' + title + '</h2><p>' + desc + '</p>' +
+      '<a class="post-link" href="' + BASE + id + '/" target="_blank" rel="noopener">查看原貼文 ↗</a></article>';
+  }).join("");
+  // 部分預覽環境會擋新分頁：先嘗試開新分頁，被擋就改在同一頁開啟，確保點了有反應。
+  gridEl.querySelectorAll(".post-link").forEach(a => {
+    a.addEventListener("click", e => {
+      e.preventDefault();
+      const w = window.open(a.href, "_blank", "noopener");
+      if (!w) location.href = a.href;
+    });
+  });
+  emptyEl.style.display = list.length ? "none" : "block";
+  gridEl.style.display  = list.length ? "grid" : "none";
+  countEl.innerHTML = "顯示 <b>" + list.length + "</b> / " + ITEMS.length + " 個實例" +
+    (activeCat !== "all" ? "・分類：" + catName(activeCat).name : "") +
+    (q ? "・搜尋：「" + searchEl.value.trim() + "」" : "");
+}
+searchEl.addEventListener("input", render);
+document.getElementById("reset").addEventListener("click", () => {
+  activeCat = "all"; searchEl.value = ""; render();
+});
+const bar = document.getElementById("indexbar"), toggle = document.getElementById("toggle");
+toggle.addEventListener("click", () => {
+  const collapsed = bar.classList.toggle("collapsed");
+  toggle.textContent = collapsed ? "分類索引" : "收合";
+  toggle.setAttribute("aria-expanded", String(!collapsed));
+});
+const totop = document.getElementById("totop");
+addEventListener("scroll", () => {
+  totop.style.display = scrollY > 600 ? "block" : "none";
+}, {passive:true});
+totop.addEventListener("click", () => scrollTo({top:0, behavior:"smooth"}));
+document.getElementById("source-link").addEventListener("click", e => {
+  e.preventDefault();
+  const w = window.open(e.currentTarget.href, "_blank", "noopener");
+  if (!w) location.href = e.currentTarget.href;
+});
+render();
+</script>
+</body>
+</html>
