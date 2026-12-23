@@ -263,14 +263,6 @@ function render(){
       '<h2>' + title + '</h2><p>' + desc + '</p>' +
       '<a class="post-link" href="' + BASE + id + '/" target="_blank" rel="noopener">查看原貼文 ↗</a></article>';
   }).join("");
-  // 部分預覽環境會擋新分頁：先嘗試開新分頁，被擋就改在同一頁開啟，確保點了有反應。
-  gridEl.querySelectorAll(".post-link").forEach(a => {
-    a.addEventListener("click", e => {
-      e.preventDefault();
-      const w = window.open(a.href, "_blank", "noopener");
-      if (!w) location.href = a.href;
-    });
-  });
   emptyEl.style.display = list.length ? "none" : "block";
   gridEl.style.display  = list.length ? "grid" : "none";
   countEl.innerHTML = "顯示 <b>" + list.length + "</b> / " + ITEMS.length + " 個實例" +
@@ -292,11 +284,6 @@ addEventListener("scroll", () => {
   totop.style.display = scrollY > 600 ? "block" : "none";
 }, {passive:true});
 totop.addEventListener("click", () => scrollTo({top:0, behavior:"smooth"}));
-document.getElementById("source-link").addEventListener("click", e => {
-  e.preventDefault();
-  const w = window.open(e.currentTarget.href, "_blank", "noopener");
-  if (!w) location.href = e.currentTarget.href;
-});
 render();
 </script>
 </body>
